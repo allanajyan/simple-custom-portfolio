@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Simple Custom Portfolio – front end
+   Override any --scp-* variable from your (child) theme, e.g.:
+   .scp-portfolio { --scp-accent: #0a7cff; }
+   ========================================================================== */
+
+.scp-portfolio {
+	--scp-accent: #c8336b;
+	--scp-accent-soft: #e594b0;
+	--scp-muted: #6b6b76;
+	--scp-surface: #fff;
+	--scp-radius: 10px;
+	--scp-gap: 24px;
+	margin: 0 0 2em;
+}
+
+.scp-portfolio *,
+.scp-lightbox * {
+	box-sizing: border-box;
+}
+
+/* Never let a layout rule override the [hidden] attribute. */
+.scp-portfolio [hidden],
+.scp-lightbox [hidden],
+.scp-lightbox[hidden] {
+	display: none !important;
+}
+
+/* ---------- Filter bar ---------- */
+.scp-filter__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin: 0 0 32px;
+	padding: 0;
+	list-style: none;
+}
+
+.scp-filter__link {
+	display: inline-block;
+	padding: 0.65em 1.5em;
+	border-radius: 8px;
+	background: var(--scp-accent-soft);
+	color: #fff;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.scp-filter__link:hover,
+.scp-filter__link:focus-visible,
+.scp-filter__link.is-active {
+	background: var(--scp-accent);
+	color: #fff;
+}
+
+/* ---------- Shared item styles ---------- */
+.scp-items {
+	--scp-cols: var(--scp-columns, 3);
+}
+
+.scp-item {
+	position: relative;
+	margin: 0;
+}
+
+.scp-item__link {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: var(--scp-radius);
+	color: inherit;
+	text-decoration: none;
+}
+
+.scp-item__link:focus-visible {
+	outline: 3px solid var(--scp-accent);
+	outline-offset: 3px;
+}
+
+.scp-item__media {
+	display: block;
+}
+
+.scp-item__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	transition: transform 0.4s ease;
+}
+
+.scp-item__placeholder {
+	display: block;
+	aspect-ratio: 1 / 1;
+	background: linear-gradient(135deg, #f3f3f5, #e6e6ea);
+}
+
+.scp-item__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 18px;
+	color: #fff;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 60%);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.scp-item__overlay .scp-item__title {
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.scp-item__overlay .scp-item__meta {
+	font-size: 0.85rem;
+	opacity: 0.85;
+}
+
+.scp-item__link:hover .scp-item__overlay,
+.scp-item__link:focus-visible .scp-item__overlay {
+	opacity: 1;
+}
+
+.scp-item__link:hover .scp-item__img {
+	transform: scale(1.04);
+}
+
+/* Touch devices have no hover: always show the title. */
+@media (hover: none) {
+	.scp-item__overlay {
+		opacity: 1;
+	}
+}
+
+/* ---------- Layout 1: simple gallery (grid) ---------- */
+.scp-items--grid,
+.scp-items--cards {
+	display: grid;
+	grid-template-columns: repeat(var(--scp-cols), minmax(0, 1fr));
+	gap: var(--scp-gap);
+}
+
+.scp-items--grid .scp-item__img {
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+/* ---------- Layout 2: masonry (pure CSS columns, no JS library) ---------- */
+.scp-items--masonry {
+	column-count: var(--scp-cols);
+	column-gap: var(--scp-gap);
+}
+
+.scp-items--masonry .scp-item {
+	break-inside: avoid;
+	margin-bottom: var(--scp-gap);
+}
+
+/* ---------- Layout 3: cards ---------- */
+.scp-items--cards .scp-item {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: var(--scp-radius);
+	background: var(--scp-surface);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.scp-items--cards .scp-item__link {
+	border-radius: 0;
+}
+
+.scp-items--cards .scp-item__img {
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.scp-item__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 20px;
+}
+
+.scp-item__body .scp-item__meta {
+	margin: 0 0 6px;
+	color: var(--scp-accent);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.scp-item__body .scp-item__title {
+	margin: 0 0 8px;
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+
+.scp-item__body .scp-item__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.scp-item__excerpt {
+	flex: 1;
+	margin: 0 0 16px;
+	color: var(--scp-muted);
+	font-size: 0.95rem;
+}
+
+.scp-item__more {
+	align-self: flex-start;
+	color: var(--scp-accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.scp-item__more:hover {
+	text-decoration: underline;
+}
+
+/* ---------- Responsive columns ---------- */
+@media (max-width: 900px) {
+	.scp-portfolio:not(.scp-cols-1) .scp-items {
+		--scp-cols: 2;
+	}
+}
+
+@media (max-width: 600px) {
+	.scp-portfolio .scp-items {
+		--scp-cols: 1;
+	}
+}
+
+/* ---------- Empty state ---------- */
+.scp-empty {
+	padding: 48px 24px;
+	border: 2px dashed #e3e3e8;
+	border-radius: var(--scp-radius);
+	color: var(--scp-muted);
+	text-align: center;
+}
+
+/* ---------- Pagination ---------- */
+.scp-pagination {
+	margin-top: 36px;
+}
+
+.scp-pagination ul.page-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.scp-pagination .page-numbers a,
+.scp-pagination .page-numbers span {
+	display: inline-block;
+	min-width: 2.4em;
+	padding: 0.5em 0.9em;
+	border-radius: 6px;
+	text-align: center;
+	text-decoration: none;
+	color: var(--scp-accent);
+	background: #f7f0f3;
+}
+
+.scp-pagination .page-numbers .current {
+	color: #fff;
+	background: var(--scp-accent);
+}
+
+/* ==========================================================================
+   Lightbox
+   ========================================================================== */
+html.scp-lightbox-open {
+	overflow: hidden;
+}
+
+.scp-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.scp-lightbox__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(12, 12, 16, 0.88);
+}
+
+.scp-lightbox__dialog {
+	position: relative;
+	display: flex;
+	width: min(1280px, 96vw);
+	height: min(820px, 92vh);
+	overflow: hidden;
+	border-radius: 12px;
+	background: #0b0b0e;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.scp-lightbox__stage {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	touch-action: pan-y; /* Let our JS own horizontal swipes. */
+}
+
+.scp-lightbox__figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 24px 72px 56px;
+}
+
+.scp-lightbox__img {
+	flex: 1 1 auto;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	object-fit: contain;
+	transition: opacity 0.2s ease;
+}
+
+.scp-lightbox__stage.is-loading .scp-lightbox__img {
+	opacity: 0.25;
+}
+
+.scp-lightbox__caption {
+	margin-top: 12px;
+	color: #ddd;
+	font-size: 0.95rem;
+	text-align: center;
+}
+
+.scp-lightbox__ext {
+	margin-left: 6px;
+	color: #fff;
+	font-weight: 600;
+}
+
+.scp-lightbox__nav,
+.scp-lightbox__close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	color: #fff;
+	background: rgba(255, 255, 255, 0.14);
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.scp-lightbox__nav:hover,
+.scp-lightbox__close:hover,
+.scp-lightbox__nav:focus-visible,
+.scp-lightbox__close:focus-visible {
+	background: rgba(255, 255, 255, 0.3);
+	outline: none;
+}
+
+.scp-lightbox__nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	transform: translateY(-50%);
+}
+
+.scp-lightbox__nav--prev {
+	left: 14px;
+}
+
+.scp-lightbox__nav--next {
+	right: 14px;
+}
+
+.scp-lightbox__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 3;
+	color: #222;
+	background: rgba(0, 0, 0, 0.06);
+}
+
+.scp-lightbox__close:hover,
+.scp-lightbox__close:focus-visible {
+	background: rgba(0, 0, 0, 0.14);
+}
+
+.scp-lightbox__counter {
+	position: absolute;
+	bottom: 18px;
+	left: 50%;
+	color: #aaa;
+	font-size: 0.85rem;
+	transform: translateX(-50%);
+}
+
+.scp-lightbox__panel {
+	flex: 0 0 360px;
+	padding: 64px 28px 28px;
+	overflow-y: auto;
+	color: #222;
+	background: #fff;
+}
+
+.scp-lightbox__types {
+	margin: 0 0 6px;
+	color: #c8336b;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.scp-lightbox__title {
+	margin: 0 0 16px;
+	font-size: 1.5rem;
+	line-height: 1.25;
+}
+
+.scp-lightbox__desc {
+	font-size: 0.98rem;
+	line-height: 1.6;
+}
+
+.scp-lightbox__desc img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Phones / small tablets: image on top, description underneath. */
+@media (max-width: 782px) {
+	.scp-lightbox__dialog {
+		flex-direction: column;
+		width: 100vw;
+		height: 100%;
+		border-radius: 0;
+	}
+
+	.scp-lightbox__stage {
+		flex: 1 1 60%;
+	}
+
+	.scp-lightbox__figure {
+		padding: 56px 12px 44px;
+	}
+
+	.scp-lightbox__nav {
+		width: 38px;
+		height: 38px;
+		font-size: 24px;
+	}
+
+	.scp-lightbox__nav--prev {
+		left: 6px;
+	}
+
+	.scp-lightbox__nav--next {
+		right: 6px;
+	}
+
+	.scp-lightbox__close {
+		color: #fff;
+		background: rgba(255, 255, 255, 0.18);
+	}
+
+	.scp-lightbox__panel {
+		flex: 0 1 40%;
+		padding: 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scp-item__img,
+	.scp-item__overlay,
+	.scp-lightbox__img,
+	.scp-filter__link {
+		transition: none;
+	}
+
+	.scp-item__link:hover .scp-item__img {
+		transform: none;
+	}
+}
