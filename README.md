@@ -18,8 +18,6 @@ In Display Settings, choose None, Numbered pages or Load More and set 1–100 pr
 ## Storage and permissions
 No custom post type, block editor or ACF dependency. Structured portfolio and project records are stored in a non-autoloaded WordPress option; images remain in the Media Library. Administrator access is required. Intended for small to medium portfolios, not a large multi-editor content system. No independent project URLs.
 
-## Upgrading from 1.x
-Back up the database and files, preferably test on staging. Use **Import published projects from v1.x** once; this creates an Imported Portfolio and leaves old posts untouched. Titles, text, cover, gallery IDs, types/categories and the first available image link are imported. Individual image descriptions and individual links are not retained in the new project records. Drafts and private posts are not imported. Old settings and shortcode attributes other than layout/style and columns are not carried over. Existing shortcode without ID selects imported portfolio (or the sole portfolio). Replace legacy shortcodes with explicit IDs and redirect old project URLs as needed. Do not delete the old posts until you've verified the import. The plugin does not delete data on deactivation.
 
 ## Requirements
 WordPress 6.3+, PHP 8.0+, modern browser with native dialog support. GPL-2.0-or-later.
