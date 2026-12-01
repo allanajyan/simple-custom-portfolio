@@ -1,0 +1,25 @@
+# Changelog
+
+## 2.2.0
+- Added portfolio-specific title visibility, typography, normal and hover colors, and padding.
+- Added centered filter alignment and configurable filter colors, size, spacing and radius.
+- Added image fit, position and hover effects; scoped card styles to prevent theme button hover backgrounds.
+
+## 2.1.1
+- Added drag-and-drop project ordering with accessible arrow controls and explicit save.
+- Reorder the entire portfolio independently of admin pagination; frontend follows saved order.
+
+## 2.1.0
+- Projects-first admin navigation, larger headings, helper descriptions and prominent Add Project actions.
+- Separate portfolio details, project types and display settings tabs.
+- Admin search and pagination; frontend numbered pagination and Load More.
+- Gallery reordering and individual image removal.
+- Updated plugin description, help and README.
+- Existing portfolio IDs, data and shortcodes retained; pagination defaults to off.
+
+## 2.0.0
+- Replaced CPT editor with dedicated structured portfolio and project manager.
+- Multiple portfolios with individual shortcodes and appearance options.
+- Portfolio-scoped project type filters and responsive gallery dialog.
+- Added explicit non-destructive import of published v1.x projects.
+- Removed standalone project URLs and legacy global display settings; see README before upgrading.
