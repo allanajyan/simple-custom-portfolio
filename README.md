@@ -1,75 +1,19 @@
-# Simple Custom Portfolio
+# Simple Custom Portfolio 2.0.0
 
-A lightweight WordPress plugin for showcasing portfolio projects: a Portfolio post type with project types and categories, multi-image galleries (each image with its own description and optional external link), three front-end layouts (grid, masonry, cards), category filtering, pagination, and a swipeable lightbox with the project description alongside.
+A lightweight WordPress portfolio manager developed by [The Geekly Gal](https://projects.thegeeklygal.com/), an indie WordPress developer. **KISS: Keep It Simple, Stupid.**
 
-- **Requires:** WordPress 6.3+, PHP 8.0+
-- **Dependencies:** none (no jQuery or third-party libraries on the front end)
-- **License:** GPL-2.0-or-later
+## How to use
+1. Install and activate the ZIP. Go to **Portfolios → All Portfolios**.
+2. Create a portfolio, set its name, cover, description, optional type label and project types (one per line). Set layout, columns, spacing, colors, radius and title size. Save.
+3. Add projects with names, descriptions, optional links, cover images, gallery images and project types.
+4. Copy the portfolio-specific shortcode and paste into Gutenberg, Elementor or another shortcode-compatible builder. Example: `[simple_portfolio id="YOUR-PORTFOLIO-ID"]`. Optional overrides: `layout="masonry" columns="3"`.
+5. Click a project to open a gallery with image navigation, thumbnails, project details and optional website link. On small screens details appear below the gallery.
 
-## Installation
+## Storage and permissions
+No custom post type, block editor or ACF dependency. Structured portfolio and project records are stored in a non-autoloaded WordPress option; images remain in the Media Library. Administrator access is required. Intended for small to medium portfolios, not a large multi-editor content system. No independent project URLs.
 
-1. Download this repository as a ZIP (**Code → Download ZIP**), or zip the `simple-custom-portfolio` folder.
-2. In WordPress, go to **Plugins → Add New → Upload Plugin**, upload the ZIP and click **Activate**.
-   Or copy the folder into `wp-content/plugins/` and activate it from **Plugins**.
-3. Add projects under **Portfolio → Add Project**.
-4. Put the shortcode on any page.
+## Upgrading from 1.x
+Back up the database and files, preferably test on staging. Use **Import published projects from v1.x** once; this creates an Imported Portfolio and leaves old posts untouched. Titles, text, cover, gallery IDs, types/categories and the first available image link are imported. Individual image descriptions and individual links are not retained in the new project records. Drafts and private posts are not imported. Old settings and shortcode attributes other than layout/style and columns are not carried over. Existing shortcode without ID selects imported portfolio (or the sole portfolio). Replace legacy shortcodes with explicit IDs and redirect old project URLs as needed. Do not delete the old posts until you've verified the import. The plugin does not delete data on deactivation.
 
-> If you download the ZIP from GitHub, the folder inside may be named after the repository (for example `simple-custom-portfolio-main`). WordPress still installs it correctly.
-
-## Shortcode
-
-```text
-[simple_portfolio]
-[simple_portfolio style="masonry" columns="4"]
-[simple_portfolio style="cards" per_page="6" type="web-design" category="branding,ecommerce" filter="no"]
-```
-
-| Attribute  | Default | Values |
-|------------|---------|--------|
-| `style`    | `grid`  | `grid`, `masonry`, `cards` |
-| `per_page` | `9`     | 1–100 |
-| `columns`  | `3`     | 1–6 |
-| `type`     | (all)   | Comma-separated Project Type slugs |
-| `category` | (all)   | Comma-separated Project Category slugs (also limits the filter bar) |
-| `filter`   | `yes`   | `yes` / `no` – show the category filter bar |
-| `orderby`  | `date`  | `date`, `title`, `menu_order`, `modified`, `rand` |
-| `order`    | `DESC`  | `ASC`, `DESC` |
-
-`[portfolio]` works as a short alias unless your theme or another plugin already uses that shortcode.
-
-## Customizing
-
-CSS variables (add to your child theme's `style.css`):
-
-```css
-.scp-portfolio { --scp-accent: #c8336b; --scp-accent-soft: #e594b0; --scp-gap: 20px; --scp-radius: 10px; }
-```
-
-Filters (add to your child theme's `functions.php`):
-
-| Filter | Purpose |
-|--------|---------|
-| `scp_portfolio_slug` | URL base for projects (default `portfolio`; re-save Permalinks after changing) |
-| `scp_register_shortcode_alias` | Return `false` to skip registering `[portfolio]` |
-| `scp_query_args` | Modify the `WP_Query` arguments |
-| `scp_empty_message` | Text shown when there are no projects |
-| `scp_lightbox_image_size` | Image size used in the lightbox (default `large`) |
-| `scp_excerpt_words` | Card excerpt length (default 22) |
-
-## File structure
-
-```text
-simple-custom-portfolio.php      Plugin header, activation/deactivation, bootstrap
-includes/class-scp-post-types.php Post type, taxonomies, image sizes
-includes/class-scp-meta-boxes.php "Project Images" meta box and secure save
-includes/class-scp-shortcode.php  Shortcode, layouts, filter, pagination, assets
-assets/js/scp-lightbox.js         Dependency-free lightbox (swipe, keyboard, a11y)
-assets/js/scp-admin.js            Media picker, sortable image rows
-assets/css/                       Front-end and admin styles
-```
-
-## Notes
-
-- Deactivating unregisters the post type and flushes permalinks; your projects are kept and return when you reactivate.
-- Existing uploads use the nearest image size until thumbnails are regenerated.
-- Two portfolios on the same page share the `scp_cat` / `scp_page` URL parameters.
+## Requirements
+WordPress 6.3+, PHP 8.0+, modern browser with native dialog support. GPL-2.0-or-later.
