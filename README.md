@@ -1,4 +1,4 @@
-# Simple Custom Portfolio 2.2.0
+# Simple Custom Portfolio 2.3.0
 
 A lightweight WordPress portfolio manager developed by [The Geekly Gal](https://projects.thegeeklygal.com/), an indie WordPress developer. I made this because I didn’t want to pay for a premium plugin just to display my own portfolio on WordPress. **KISS: Keep It Simple, Stupid.**
 
@@ -13,7 +13,7 @@ A lightweight WordPress portfolio manager developed by [The Geekly Gal](https://
 Display Settings includes title visibility (always, hover/focus or hidden), font family, weight, alignment, padding, normal and hover colors, cover image fit and position, image hover effects, and filter alignment and colors. Custom fonts must already be loaded by the site. Hover-only titles remain visible on touch-only devices; hidden titles remain accessible in the gallery. Filters default to centered.
 
 ## Pagination and gallery management
-In Display Settings, choose None, Numbered pages or Load More and set 1–100 projects per page. Existing portfolios default to None. Filtering resets pagination; each shortcode instance works independently. Pagination is client-side, so all project markup is rendered initially. Admin projects are searchable and paginated at 12 per page. Rename or clear project types to update assigned projects. Use the Reorder Projects tab to drag projects or move them with arrow buttons, then save. The saved order applies to all frontend layouts and pagination. Gallery images can be reordered by dragging or arrow buttons and removed individually.
+In Display Settings, choose None, Numbered pages, Bullets / dots, Previous / Next or Load More and set 1–100 projects per page. Existing portfolios default to None. Pagination appearance is configurable per portfolio: alignment, font size and weight, spacing, padding, dot size, border width and radius, normal/active/hover colors, navigation labels and project count visibility. Filtering resets pagination; each shortcode instance works independently. Pagination is client-side, so all project markup is rendered initially. Admin projects are searchable and paginated at 12 per page. Rename or clear project types to update assigned projects. Use the Reorder Projects tab to drag projects or move them with arrow buttons, then save. The saved order applies to all frontend layouts and pagination. Gallery images can be reordered by dragging or arrow buttons and removed individually.
 
 ## Storage and permissions
 No custom post type, block editor or ACF dependency. Structured portfolio and project records are stored in a non-autoloaded WordPress option; images remain in the Media Library. Administrator access is required. Intended for small to medium portfolios, not a large multi-editor content system. No independent project URLs.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0
+- Added bullet and previous/next pagination modes.
+- Added pagination alignment, typography, colors, borders, padding, spacing, dot size and custom navigation labels.
+- Added optional project count visibility while retaining accessible announcements.
+
 ## 2.2.0
 - Added portfolio-specific title visibility, typography, normal and hover colors, and padding.
 - Added centered filter alignment and configurable filter colors, size, spacing and radius.
