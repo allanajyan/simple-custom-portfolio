@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+- Refined admin styling with a muted sage and warm neutral palette, clearer cards, navigation and form controls.
+- Grouped display controls into expandable sections with a persistent save action and unsaved-change status.
+- Improved empty states, project editor sections, media guidance and help access.
+- Updated plugin description. No frontend styling or storage changes.
+
 ## 2.3.0
 - Added bullet and previous/next pagination modes.
 - Added pagination alignment, typography, colors, borders, padding, spacing, dot size and custom navigation labels.
