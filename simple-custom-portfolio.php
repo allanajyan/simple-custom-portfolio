@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name: Simple Custom Portfolio
- * Plugin URI: https://projects.thegeeklygal.com/
  * Description: A lightweight portfolio manager by an indie WordPress developer who didn't want to pay for a premium plugin just to showcase their own work. Multiple portfolios, project galleries, and simple display controls.
  * Version: 2.4.0
  * Requires at least: 6.3
